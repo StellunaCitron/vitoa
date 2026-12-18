@@ -5,7 +5,7 @@
       "context": "let string = i.write(unsafe { &mut *buf_ptr });",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 108,
+      "line": 113,
       "reason": "Buffer::format exclusively borrows storage large enough and aligned for each sealed integer's byte array."
     },
     {
@@ -13,7 +13,7 @@
       "context": "unsafe { hint::unreachable_unchecked() };",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 110,
+      "line": 115,
       "reason": "Each sealed writer returns a suffix of its MAX_STR_LEN-byte buffer, so the length cannot exceed that bound."
     },
     {
@@ -21,7 +21,7 @@
       "context": "unsafe { slice_buffer_to_str(buf, offset) }",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 155,
+      "line": 160,
       "reason": "The signed and unsigned writers initialize the entire suffix with ASCII digits and an optional minus sign."
     },
     {
@@ -29,7 +29,7 @@
       "context": "unsafe { buf.get_unchecked_mut(offset).write(b   ) };",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 176,
+      "line": 181,
       "reason": "The maximum decimal width reserves space for the leading digit and, for negative inputs, the sign before decrementing offset."
     },
     {
@@ -37,7 +37,7 @@
       "context": "unsafe { slice_buffer_to_str(buf, offset) }",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 179,
+      "line": 184,
       "reason": "The signed and unsigned writers initialize the entire suffix with ASCII digits and an optional minus sign."
     },
     {
@@ -45,7 +45,7 @@
       "context": "unsafe fn slice_buffer_to_str(buf: &[MaybeUninit<u8>], offset: usize) -> &str {",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 247,
+      "line": 262,
       "reason": "The upstream helper requires an in-bounds suffix initialized entirely with ASCII bytes by the writer."
     },
     {
@@ -53,7 +53,7 @@
       "context": "let written = unsafe { buf.get_unchecked(offset..) };",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 249,
+      "line": 264,
       "reason": "The writer counts down from the buffer length within the maximum decimal width, leaving a valid suffix offset."
     },
     {
@@ -61,7 +61,7 @@
       "context": "unsafe { str::from_utf8_unchecked(&*(written as *const [MaybeUninit<u8>] as *const [u8])) }",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 252,
+      "line": 267,
       "reason": "MaybeUninit<u8> has byte layout and the caller guarantees that every suffix byte is initialized ASCII, hence valid UTF-8."
     },
     {
@@ -69,39 +69,15 @@
       "context": "unsafe {",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 286,
+      "line": 301,
       "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
     },
     {
       "allowed": true,
       "context": "unsafe {",
-      "file": "src/lib.rs",
-      "kind": "unsafe",
-      "line": 304,
-      "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
-    },
-    {
-      "allowed": true,
-      "context": "unsafe { buf.get_unchecked_mut(offset).write(b    + last) };",
       "file": "src/lib.rs",
       "kind": "unsafe",
       "line": 319,
-      "reason": "The maximum decimal width reserves space for the leading digit and, for negative inputs, the sign before decrementing offset."
-    },
-    {
-      "allowed": true,
-      "context": "unsafe {",
-      "file": "src/lib.rs",
-      "kind": "unsafe",
-      "line": 372,
-      "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
-    },
-    {
-      "allowed": true,
-      "context": "unsafe {",
-      "file": "src/lib.rs",
-      "kind": "unsafe",
-      "line": 390,
       "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
     },
     {
@@ -109,7 +85,7 @@
       "context": "unsafe { buf.get_unchecked_mut(offset).write(b    + last) };",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 405,
+      "line": 334,
       "reason": "The maximum decimal width reserves space for the leading digit and, for negative inputs, the sign before decrementing offset."
     },
     {
@@ -117,7 +93,7 @@
       "context": "unsafe {",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 424,
+      "line": 387,
       "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
     },
     {
@@ -125,7 +101,31 @@
       "context": "unsafe {",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 438,
+      "line": 405,
+      "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
+    },
+    {
+      "allowed": true,
+      "context": "unsafe { buf.get_unchecked_mut(offset).write(b    + last) };",
+      "file": "src/lib.rs",
+      "kind": "unsafe",
+      "line": 420,
+      "reason": "The maximum decimal width reserves space for the leading digit and, for negative inputs, the sign before decrementing offset."
+    },
+    {
+      "allowed": true,
+      "context": "unsafe {",
+      "file": "src/lib.rs",
+      "kind": "unsafe",
+      "line": 439,
+      "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
+    },
+    {
+      "allowed": true,
+      "context": "unsafe {",
+      "file": "src/lib.rs",
+      "kind": "unsafe",
+      "line": 453,
       "reason": "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
     }
   ],

@@ -39,6 +39,9 @@
 
 #![doc(html_root_url = "https://docs.rs/itoa/1.0.19")]
 #![no_std]
+#![feature(proc_macro_hygiene)]
+#![cfg_attr(not(verus_keep_ghost), feature(stmt_expr_attributes))]
+#![allow(unused_features)]
 #![allow(
     clippy::cast_lossless,
     clippy::cast_possible_truncation,
@@ -52,6 +55,8 @@
 )]
 
 mod u128_ext;
+
+use vstd::prelude::*;
 
 use core::hint;
 use core::mem::{self, MaybeUninit};
@@ -228,11 +233,21 @@ static DECIMAL_PAIRS: DecimalPairs = DecimalPairs(
 );
 
 // Returns {value / 100, value % 100} correct for values of up to 4 digits.
+#[verus_verify]
+#[verus_spec(requires value < 10_000, returns (value / 100, value % 100))]
 fn divmod100(value: u32) -> (u32, u32) {
     debug_assert!(value < 10_000);
     const EXP: u32 = 19; // 19 is faster or equal to 12 even for 3 digits.
     const SIG: u32 = (1 << EXP) / 100 + 1;
+    proof! {
+        assert(1u32 << 19 == 524288u32) by (bit_vector);
+        assert(SIG == 5243);
+        assert(forall |product: u32| product >> 19 == product / 524288) by (bit_vector);
+    }
     let div = (value * SIG) >> EXP; // value / 100
+    proof! {
+        assert(div == value / 100);
+    }
     (div, value - div * 100)
 }
 
