@@ -1,0 +1,57 @@
+name = "vitoa"
+upstream_crate = "itoa"
+upstream_version = "1.0.19"
+
+[stats]
+unplanned = []
+
+[tcb]
+
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "&mut *buf_ptr"
+reason = "Buffer::format exclusively borrows storage large enough and aligned for each sealed integer's byte array."
+
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "hint::unreachable_unchecked"
+reason = "Each sealed writer returns a suffix of its MAX_STR_LEN-byte buffer, so the length cannot exceed that bound."
+
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "unsafe { slice_buffer_to_str(buf, offset) }"
+reason = "The signed and unsigned writers initialize the entire suffix with ASCII digits and an optional minus sign."
+
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "get_unchecked_mut(offset).write"
+reason = "The maximum decimal width reserves space for the leading digit and, for negative inputs, the sign before decrementing offset."
+
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "unsafe fn slice_buffer_to_str"
+reason = "The upstream helper requires an in-bounds suffix initialized entirely with ASCII bytes by the writer."
+
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "buf.get_unchecked(offset..)"
+reason = "The writer counts down from the buffer length within the maximum decimal width, leaving a valid suffix offset."
+
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "str::from_utf8_unchecked"
+reason = "MaybeUninit<u8> has byte layout and the caller guarantees that every suffix byte is initialized ASCII, hence valid UTF-8."
+
+# The scanner sees only the opening line of the six multiline blocks.
+[[tcb.allow]]
+file = "src/lib.rs"
+kind = "unsafe"
+symbol = "unsafe {"
+reason = "In fmt and enc_16lsd, pairs below 100 index bytes 0..199 of DECIMAL_PAIRS; the decimal width reserves the corresponding two or four output bytes."
